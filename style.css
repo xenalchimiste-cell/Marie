@@ -1,0 +1,132 @@
+@font-face{font-family:Marhey;src:url(fonts/marhey.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Readex;src:url(fonts/readex.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Caveat;src:url(fonts/caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --night:#141c58; --dusk:#5a3f9a; --saffron:#ffc13b; --rose:#e98a86; --majorelle:#3436c4; --snow:#fff7f2;
+  --nav:calc(58px + env(safe-area-inset-bottom));
+  --u:min(11.5vw,6.8vh,58px);
+}
+@supports(height:1dvh){:root{--u:min(11.5vw,6.8dvh,58px)}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--night)}
+body{font:300 1.0625rem/1.55 Readex,system-ui,sans-serif;color:var(--snow);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px var(--night)}
+main:focus{outline:none}
+[hidden]{display:none!important}
+
+#sky{position:fixed;inset:0}
+#scroller{position:fixed;inset:0 0 var(--nav);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:none}
+#scroller::-webkit-scrollbar{display:none}
+#track{position:relative;display:flex;width:400%;height:100%}
+#world{position:absolute;inset:0;width:100%;height:100%}
+section{position:relative;width:25%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(env(safe-area-inset-top) + clamp(20px,5vh,64px)) clamp(22px,7vw,110px) 0}
+.text{position:relative;max-width:35rem}
+h1,h2{font-family:Marhey,Readex,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.3rem,9.5vw,4.6rem)}
+h2{font-size:clamp(1.7rem,7vw,3.4rem)}
+.text p{margin-top:.7em;max-width:30rem;text-wrap:pretty}
+#van{font-family:Marhey;font-size:1.3rem}
+#s3{color:var(--night)}
+#s3 .text p{font-weight:400}
+
+.clock{display:flex;gap:clamp(14px,4vw,34px);margin-top:clamp(16px,3.5vh,36px)}
+.clock b{display:block;font:600 clamp(3rem,15vw,6.4rem)/1 Marhey,sans-serif;color:var(--saffron);min-width:1.25em;font-variant-numeric:tabular-nums}
+.clock span{font-size:.95rem}
+.btn{margin-top:1.3rem;padding:.75rem 1.4rem;border-radius:99px;background:var(--saffron);color:var(--night);font-weight:600}
+.btn:active{transform:scale(.97)}
+
+/* Het huis: 1 + 3 + 5 + 5 + 5 + 5 ramen, en de deur */
+#house{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.row{display:flex;justify-content:center;background:#a83a4c;padding:0 calc(var(--u)*.14)}
+.row:first-child{padding-top:calc(var(--u)*.12)}
+.row button{width:var(--u);height:var(--u);padding:calc(var(--u)*.11);display:block}
+.row i{display:grid;place-items:center;width:100%;height:100%;border-radius:3px;font:500 calc(var(--u)*.34)/1 Marhey,sans-serif;background:#2a2560;color:#cfc9ff}
+.row .can i{background:var(--saffron);color:var(--night)}
+.row .seen i{background:#ffe6a6;color:#6a3a10}
+.row .sel i{box-shadow:0 0 0 3px #fff}
+.row button:focus-visible{outline-offset:-2px;box-shadow:none}
+.row .door{width:calc(var(--u)*1.7);height:calc(var(--u)*1.25);padding-bottom:0}
+.row .door i{border-radius:99px 99px 0 0;background:#1b6b62;color:#fff;font-size:calc(var(--u)*.42)}
+.row .door.can i{background:var(--saffron);color:var(--night)}
+
+/* De muur met zeven poorten */
+#wall{position:absolute;left:0;right:0;bottom:0;background:var(--rose)}
+#merlons{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:30px;background:var(--rose);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30'%3E%3Cpath d='M4 30V20h7V10h7V0h12v10h7v10h7v10z'/%3E%3C/svg%3E") center bottom/48px 30px repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30'%3E%3Cpath d='M4 30V20h7V10h7V0h12v10h7v10h7v10z'/%3E%3C/svg%3E") center bottom/48px 30px repeat-x}
+#gates{display:flex;justify-content:center;gap:clamp(3px,1.4vw,22px);padding:clamp(18px,4vh,40px) 6px 0;max-width:1100px;margin:auto}
+#gates button{flex:1;padding:0;max-width:120px;height:min(clamp(96px,24vh,230px),32vw);position:relative}
+#gates svg{width:100%;height:100%;display:block;overflow:visible}
+#gates .leaf{fill:var(--majorelle);transition:fill .3s}
+#gates .frame{fill:#fff3e6}
+#gates .sel .leaf{fill:var(--saffron)}
+#gates b{position:absolute;inset:50% 0 auto;font:600 clamp(1.05rem,4.6vw,1.9rem)/1 Marhey,sans-serif;color:#fff}
+#gates .sel b{color:var(--night)}
+
+nav{position:fixed;inset:auto 0 0;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);display:flex;justify-content:center;background:var(--night)}
+nav button{flex:1;max-width:170px;font-size:.88rem;font-weight:400;color:#c6caf5}
+nav button[aria-current]{color:var(--saffron);font-weight:600}
+nav button:focus-visible{outline-offset:-5px;box-shadow:none}
+
+#fire{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#ten{position:fixed;inset:0;display:none;place-items:center;background:var(--night);color:var(--saffron);font:700 min(70vw,70vh)/1 Marhey,sans-serif}
+#ten.on{display:grid}
+#ten span{animation:tick 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes tick{from{transform:scale(1.35);opacity:0}30%{transform:none;opacity:1}}
+
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.actions .btn{margin:0}
+.btn{display:inline-block;text-decoration:none}
+.btn.quiet{background:none;box-shadow:inset 0 0 0 2px var(--saffron);color:var(--saffron)}
+.btn.locked{background:#ffe0a0;opacity:.85}
+
+/* De brief achter de poort */
+body.letter{overflow:auto;height:auto;min-height:100%;background:linear-gradient(var(--night) 30%,var(--dusk)) fixed}
+html:has(.letter){overflow:auto;height:auto}
+.letter main{min-height:100vh;display:grid;justify-items:center;align-items:end;padding:calc(env(safe-area-inset-top) + 28px) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
+.gate{--top:min(46vw,250px);position:relative;width:100%;max-width:680px;min-height:calc(100vh - 28px);color:var(--night);background:#ffd98a;border:solid var(--rose);border-width:12px 12px 0;border-radius:50% 50% 0 0/var(--top) var(--top) 0 0;overflow:hidden}
+.letter article{padding:calc(var(--top)*.55) clamp(20px,7vw,72px) calc(env(safe-area-inset-bottom) + 48px);font-weight:400}
+.letter h1{font-size:clamp(1.8rem,7.6vw,3.2rem);text-align:center;margin-bottom:.7em}
+.letter p{font:500 clamp(1.55rem,3.6vw,1.95rem)/1.35 Caveat,cursive;color:#1f2f86;margin-bottom:1em;text-wrap:pretty}
+.letter #slot{font-weight:700;margin-top:1.3em}
+#naam:empty{display:none}
+.letter .btn{background:var(--night);color:#fff}
+.letter .btn.quiet{background:none;color:var(--night);box-shadow:inset 0 0 0 2px var(--night)}
+.doors{position:absolute;inset:0;pointer-events:none;perspective:1400px}
+.doors i{position:absolute;top:0;bottom:0;width:50.2%;background:var(--majorelle);animation:open 1.8s .7s cubic-bezier(.6,0,.2,1) both}
+.doors i:first-child{left:0;transform-origin:left}
+.doors i:last-child{right:0;transform-origin:right;--a:105deg;box-shadow:inset 2px 0 #1f2192}
+@keyframes open{to{transform:rotateY(var(--a,-105deg));visibility:hidden}}
+
+/* Tablet rechtop */
+@media(min-width:600px) and (orientation:portrait){
+  body{font-size:1.3rem}
+  .text{max-width:40rem} .text p{max-width:36rem}
+  :root{--u:min(10.5vw,6.7vh,100px)}
+  nav button{font-size:1.05rem}
+  #gates button{height:clamp(180px,21vh,290px)} #gates b{font-size:2rem}
+  .clock span{font-size:1.15rem}
+}
+/* Tablet liggend en computer: tekst links, huis rechts */
+@media(min-width:700px) and (orientation:landscape){
+  #s1 .text{max-width:min(42vw,33rem)}
+  #house{left:auto;right:max(7vw,env(safe-area-inset-right));transform:none}
+  :root{--u:min(9.5vh,6.8vw,82px)}
+  nav button{font-size:1rem}
+}
+@media(min-width:900px) and (min-height:600px){body{font-size:1.2rem}}
+@media(min-width:700px) and (max-width:1200px) and (orientation:landscape){.clock b{font-size:4.4rem}}
+/* Telefoon liggend */
+@media(max-height:480px) and (orientation:landscape){
+  :root{--u:10.4vh;--nav:calc(44px + env(safe-area-inset-bottom))}
+  section{padding-top:14px;padding-left:max(28px,calc(env(safe-area-inset-left) + 12px))}
+  h1,h2{font-size:1.6rem}
+  .text p{font-size:.92rem;line-height:1.4;margin-top:.35em;max-width:26rem}
+  .clock{margin-top:10px} .clock b{font-size:2.5rem} .clock span{font-size:.8rem}
+  .actions{margin-top:.7rem} .btn{padding:.5rem 1.1rem;font-size:.92rem}
+  #s1 .text{max-width:46vw} #s2 .text{max-width:24rem}
+  #house{left:auto;right:max(6vw,env(safe-area-inset-right));transform:none}
+  #gates{padding-top:12px} #gates button{height:30vh} #merlons{transform:scaleY(.6);transform-origin:bottom}
+}
+@media(prefers-reduced-motion:reduce){#ten span{animation:none}.doors{display:none}#gates .leaf{transition:none}}

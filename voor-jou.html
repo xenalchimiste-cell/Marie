@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voor jou</title>
+<meta name="theme-color" content="#141c58">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script>
+// La page reste fermée jusqu'à minuit (heure belge).
+(() => { const t = new URLSearchParams(location.search).get("test");
+  const now = t ? (t === "minuit" ? Infinity : Date.parse(t + "T12:00:00+01:00")) : Date.now();
+  if (!(now >= Date.parse("2027-01-01T00:00:00+01:00"))) location.replace("index.html"); })();
+</script>
+</head>
+<body class="letter">
+<main>
+  <div class="gate">
+    <article>
+      <div id="brief" lang="fr"></div>
+      <p id="slot"></p>
+      <p id="naam"></p>
+      <div class="actions">
+        <a id="save" class="btn" download="brief-voor-marie.png">Download de brief</a>
+        <a id="back" class="btn quiet" href="index.html">Terug naar ons verhaal</a>
+      </div>
+    </article>
+    <div class="doors" aria-hidden="true"><i></i><i></i></div>
+  </div>
+</main>
+<script>
+const C = window.CONFIG, el = id => document.getElementById(id);
+C.brief.forEach(t => el("brief").appendChild(document.createElement("p")).textContent = t);
+el("slot").textContent = C.slot; el("naam").textContent = C.van;
+el("back").href += location.search.replace("minuit", "2027-01-01");
+</script>
+<script src="papier.js"></script>
+</body>
+</html>

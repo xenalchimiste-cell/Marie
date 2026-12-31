@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voor Marie</title>
+<meta name="description" content="Aftellen naar 2027, en dan naar Marokko.">
+<meta name="theme-color" content="#141c58">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Voor Marie">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main id="scroller" tabindex="-1">
+  <div id="track">
+    <svg id="world" aria-hidden="true"></svg>
+
+    <section id="s0" aria-labelledby="h0">
+      <div class="text">
+        <h1 id="h0"></h1>
+        <p id="p0"></p>
+        <p id="van" hidden></p>
+        <div id="clock" class="clock" role="timer" aria-label="Tijd tot middernacht">
+          <div><b id="ch">00</b><span>uur</span></div>
+          <div><b id="cm">00</b><span>minuten</span></div>
+          <div><b id="cs">00</b><span>seconden</span></div>
+        </div>
+        <div class="actions">
+          <a id="letter" class="btn" href="voor-jou.html">Ontdek de liefdesverklaring van je man</a>
+          <button id="more" class="btn quiet" hidden>Steek vuurwerk af</button>
+        </div>
+        <p id="wait" role="status"></p>
+      </div>
+    </section>
+
+    <section id="s1" aria-labelledby="h1">
+      <div class="text">
+        <h2 id="h1">Vierentwintig ramen en een deur</h2>
+        <p id="note" aria-live="polite"></p>
+      </div>
+      <div id="house"></div>
+    </section>
+
+    <section id="s2" aria-labelledby="h2">
+      <div class="text">
+        <h2 id="h2"></h2>
+        <p id="p2"></p>
+        <div id="trip" class="clock" role="timer" aria-label="Tijd tot het vertrek">
+          <div><b id="td">0</b><span id="tdl">dagen</span></div>
+          <div><b id="th">00</b><span>uur</span></div>
+          <div><b id="tm">00</b><span>minuten</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s3" aria-labelledby="h3">
+      <div class="text">
+        <h2 id="h3">Zeven dagen Marokko</h2>
+        <p id="idea" aria-live="polite"></p>
+      </div>
+      <div id="wall"><div id="merlons" aria-hidden="true"></div><div id="gates"></div></div>
+    </section>
+  </div>
+</main>
+
+<nav aria-label="Hoofdstukken">
+  <button data-go="0">Middernacht</button>
+  <button data-go="1">Januari</button>
+  <button data-go="2">Op reis</button>
+  <button data-go="3">Marokko</button>
+</nav>
+
+<canvas id="fire" aria-hidden="true"></canvas>
+<div id="ten" aria-hidden="true"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
